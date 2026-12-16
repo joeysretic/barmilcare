@@ -86,7 +86,7 @@ for file in source.rglob('*'):
   button('Decline analytics',function(){if(!save('no')){status.textContent='Your browser could not save your choice. Analytics is disabled for this visit.';disable();return}close();stop();settings.focus()});
   settings.setAttribute('aria-expanded','false');settings.addEventListener('click',function(){if(panel.isConnected)close();else open()});document.body.appendChild(settings);
   if(read()==='yes')start();else{disable();if(read()!=='no')open()}
-  window.addEventListener('storage',function(e){if(e.key===key&&e.newValue!=='yes'){close();stop()}});
+  window.addEventListener('storage',function(e){if((e.key===key||e.key===null)&&read()!=='yes'){close();stop()}});
   window.addEventListener('pageshow',function(e){if(e.persisted&&read()!=='yes')stop()});
   window.addEventListener('hashchange',function(){if(started&&!cleanVisit())stop()});
  }
