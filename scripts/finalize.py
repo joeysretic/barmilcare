@@ -35,7 +35,8 @@ for file in source.rglob('*'):
  'use strict';
  var production=location.protocol==='https:'&&location.hostname==='barmilcareservices.com.au';
  var preview=location.protocol==='https:'&&location.hostname==='ga4-privacy-safe-preview.barmilcare.pages.dev';
- if((!production&&!preview)||location.pathname!=='/')return;
+ var productionTrackingEnabled=false; // Enable only after documented business privacy approval.
+ if((production&&!productionTrackingEnabled)||(!production&&!preview)||location.pathname!=='/')return;
  var key='barmil_analytics_choice_v2',id='G-9NKJYHX79L',started=false;
  function read(){try{return localStorage.getItem(key)}catch(e){return null}}
  function save(v){try{localStorage.setItem(key,v);return localStorage.getItem(key)===v}catch(e){return false}}
